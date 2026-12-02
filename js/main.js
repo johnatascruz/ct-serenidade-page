@@ -24,3 +24,14 @@
   dt.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});
   start();
 })();
+
+(function(){
+  /* O tema claro é sempre o padrão; o botão alterna apenas durante a visita. */
+  var root=document.documentElement,btn=document.getElementById('themeBtn');
+  root.setAttribute('data-theme','light');
+  if(btn)btn.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t);
+    btn.setAttribute('aria-pressed',t==='dark');
+  });
+})();
