@@ -8,6 +8,7 @@
   --line:color-mix(in srgb,var(--sage-c) 50%,var(--light));
   --green:var(--dark);
   --deep:var(--dark);
+  --logo:color-mix(in srgb,var(--sage-c) 70%,var(--dark));
   --gold:var(--sage-c); --gold-l:var(--light);
   --wa:var(--dark); --wa-fg:var(--light);
   color-scheme:light;
@@ -22,6 +23,7 @@
   --green:var(--light);
   --deep:color-mix(in srgb,var(--sage-c) 22%,var(--dark));
   --wa:var(--light); --wa-fg:var(--dark);
+  --logo:var(--light);
   color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -164,3 +166,6 @@ footer a{color:var(--gold-l)}
 :root[data-theme="dark"] .theme-btn .i-moon{display:none}
 .hero .form .btn-wa{background:var(--wa);color:var(--wa-fg)}
 .hero .form .btn-wa:hover{background:color-mix(in srgb,var(--wa) 80%,var(--sage-c))}
+.logo-mark{display:inline-block;flex:none;height:46px;aspect-ratio:480/340;background:var(--logo);-webkit-mask:url("../assets/logo.png") center/contain no-repeat;mask:url("../assets/logo.png") center/contain no-repeat}
+.foot-brand{display:flex;gap:14px;align-items:center}
+.foot-brand .logo-mark{--logo:var(--light);height:58px}
