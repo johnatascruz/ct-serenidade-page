@@ -1,18 +1,33 @@
+/* ================= Configuração ================= */
+/* Cole aqui a URL do Google Apps Script (termina em /exec) para guardar os contatos na sua planilha.
+   Com o campo vazio, o formulário apenas abre o WhatsApp. Veja o passo a passo no README.md. */
+var LEAD_ENDPOINT='';
+var POLICY_VERSION='1.0';
+var WHATSAPP='5581999340004';
+
 (function(){
   var f=document.getElementById('lead'),err=document.getElementById('err');
+  if(!f)return;
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    if(f.site&&f.site.value)return; /* campo oculto: bots preenchem, pessoas não */
     var nome=f.nome.value.trim(),tel=f.tel.value.replace(/\D/g,'');
     if(nome.length<2){err.textContent='Informe seu nome.';f.nome.focus();return}
     if(tel.length<10||tel.length>13){err.textContent='Informe um WhatsApp válido, com DDD.';f.tel.focus();return}
+    if(!f.consent.checked){err.textContent='Para continuar, aceite a Política de Privacidade.';f.consent.focus();return}
     err.textContent='';
+    var msg=f.msg.value.trim().slice(0,1000);
+    if(LEAD_ENDPOINT){
+      var body=new URLSearchParams({nome:nome,tel:f.tel.value.trim(),quem:f.quem.value,motivo:f.motivo.value,msg:msg,consent:'Sim',versao:POLICY_VERSION});
+      try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',body:body,keepalive:true})}catch(x){}
+    }
     var t='Olá! Meu nome é '+nome+'.\n'
       +'Quem precisa de ajuda: '+f.quem.value+'.\n'
       +'Situação: '+f.motivo.value+'.\n'
       +'Meu WhatsApp: '+f.tel.value.trim()+'.'
-      +(f.msg.value.trim()?'\n'+f.msg.value.trim():'')
+      +(msg?'\n'+msg:'')
       +'\n(Enviado pelo site)';
-    window.open('https://wa.me/5581999340004?text='+encodeURIComponent(t),'_blank','noopener');
+    window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank','noopener');
   });
 })();
 

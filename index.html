@@ -78,9 +78,11 @@
       </select>
       <label for="msg">Quer contar mais? (opcional)</label>
       <textarea id="msg" name="msg" placeholder="Escreva apenas o que se sentir à vontade."></textarea>
+      <div class="hp" aria-hidden="true"><label for="site">Não preencha este campo</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"><span>Li e concordo com a <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso dos dados informados, inclusive sobre saúde, para contato e orientação.</span></label>
       <div class="err" id="err" role="alert"></div>
       <button class="btn btn-wa" type="submit">Enviar e falar com a equipe</button>
-      <p class="priv">Suas informações são tratadas com sigilo e usadas só para o seu atendimento.</p>
+      <p class="priv">Suas informações são tratadas com sigilo e usadas só para o seu atendimento. Você pode pedir a exclusão a qualquer momento.</p>
     </form>
   </div>
 </section>
@@ -209,10 +211,15 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-brand"><span class="logo-mark" aria-hidden="true"></span><div><b style="color:var(--light);font-family:Fraunces,serif;font-size:1.1rem">Centro Terapêutico Serenidade</b><br>Acolher · Guiar · Transformar<br>CNPJ: 67.806.389/0001-38<br>R. Boa Viagem, 404 – Rio Âmbar, Ilha de Itamaracá – PE, 53900-000</div></div>
-    <div>WhatsApp: <a href="tel:+5581999340004">(81) 99934-0004</a><br>Instagram: <a href="https://www.instagram.com/ct_serenidade/" target="_blank" rel="noopener">@ct_serenidade</a></div>
-    <div style="max-width:340px">As informações deste site não substituem avaliação médica ou profissional.</div>
+  <div class="wrap foot">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <b class="foot-name">Centro Terapêutico Serenidade</b>
+    <p class="foot-tag">Acolher · Guiar · Transformar</p>
+    <p>CNPJ: 67.806.389/0001-38<br>R. Boa Viagem, 404 – Rio Âmbar, Ilha de Itamaracá – PE, 53900-000</p>
+    <p>WhatsApp: <a href="tel:+5581999340004">(81) 99934-0004</a><br>Instagram: <a href="https://www.instagram.com/ct_serenidade/" target="_blank" rel="noopener">@ct_serenidade</a></p>
+    <p><a class="foot-link" href="politica-privacidade.html">Política de Privacidade</a></p>
+    <p class="foot-note">As informações deste site não substituem avaliação médica ou profissional.</p>
+    <div class="foot-sign">© 2026 Centro Terapêutico Serenidade. Todos os direitos reservados.<br>Site desenvolvido por <a href="https://www.instagram.com/johnatasv_/" target="_blank" rel="noopener">@johnatasv_</a></div>
   </div>
 </footer>
 
